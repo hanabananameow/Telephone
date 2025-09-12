@@ -1,12 +1,46 @@
 {
   "name": "telephone",
   "module": "src/index.ts",
+  "version": "0.0.1",
+  "description": "A Slack Bot for interconnective threads",
+  "homepage": "https://github.com/hanabananameow/Telephone",
+  "license": "WTFPL",
   "type": "module",
-  "private": true,
+  "author": {
+    "name": "Sahana D",
+    "email": "hana@girlin.tech"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hanabananameow/Telephone.git"
+  },
+  "scripts": {
+    "start": "bun run ./src/index.ts",
+    "dev": "bun --hot run ./src/index.ts",
+    "build": "bun build ./src/index.ts --outdir ./build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "private": false,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@eslint/js": "^9.35.0",
+    "@eslint/json": "^0.13.2",
+    "@eslint/markdown": "^7.2.0",
+    "@types/bun": "latest",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^9.35.0",
+    "globals": "^16.4.0",
+    "jiti": "^2.5.1",
+    "tsx": "^4.20.5",
+    "typescript-eslint": "^8.43.0"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.1",
+    "@slack/bolt": "^4.4.0",
+    "dotenv": "^17.2.2",
+    "drizzle-orm": "^0.44.5"
   }
 }
