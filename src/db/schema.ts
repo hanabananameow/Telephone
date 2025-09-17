@@ -1,6 +1,9 @@
-import {pgTable, text} from "drizzle-orm/pg-core";
+import {pgTable, pgView, text} from "drizzle-orm/pg-core";
 
 export const callsTable = pgTable("calls", {
-	id: text().primaryKey(),
-	channels: text().array()
+	code: text().primaryKey(),
+	threads: text().array()
 })
+
+export type InsertCall = typeof callsTable.$inferInsert
+export type SelectCall = typeof callsTable.$inferSelect

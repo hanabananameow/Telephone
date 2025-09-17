@@ -1,13 +1,16 @@
 import type { AllMiddlewareArgs, SlackCommandMiddlewareArgs } from '@slack/bolt';
-import {randomWord} from "../../words.ts";
+import { randomUntakenWord } from "../../words.ts";
 
-const startCallCallback = async ({ ack, respond, logger }: AllMiddlewareArgs & SlackCommandMiddlewareArgs) => {
+const startCallCallback = async ({ ack, respond, logger, client }: AllMiddlewareArgs & SlackCommandMiddlewareArgs) => {
 	try {
 		await ack();
-		let word = randomWord()
-		await respond("here is a random word from words.txt: " +word)
+		await respond("Starting call...")
+		let code = randomUntakenWord();
+		logger.info(`Starting call, code ${code}, channel id `)
+
 	} catch (error) {
 		logger.error(error);
+		await respond(`Whoops! Something went wrong, dm @sahana with this error: ${error.message}`);
 	}
 };
 

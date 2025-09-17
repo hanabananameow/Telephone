@@ -1,0 +1,1 @@
+ALTER TABLE "calls" RENAME COLUMN "id" TO "code";
