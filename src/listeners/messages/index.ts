@@ -5,4 +5,4 @@ const register = (app: App) => {
 	app.event("message_replied", messageReplied)
 };
 
-export default { register };
+export default { register };g
