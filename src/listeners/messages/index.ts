@@ -1,8 +1,8 @@
 import type { App } from '@slack/bolt';
-import sampleMessageCallback from './sample-message';
+import messageReplied from "./messageReplied.ts";
 
 const register = (app: App) => {
-	app.message('telephone', sampleMessageCallback);
+	app.event("message_replied", messageReplied)
 };
 
 export default { register };

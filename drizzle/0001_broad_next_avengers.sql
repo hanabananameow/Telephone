@@ -1,1 +1,0 @@
-ALTER TABLE "calls" RENAME COLUMN "channels" TO "threads";

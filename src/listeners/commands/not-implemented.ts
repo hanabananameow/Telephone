@@ -1,15 +1,15 @@
 import type { AllMiddlewareArgs, SlackCommandMiddlewareArgs } from '@slack/bolt';
 
-const notImplementedCallback = async ({ ack, respond, logger }: AllMiddlewareArgs & SlackCommandMiddlewareArgs) => {
+const notImplementedCallback = async (command: AllMiddlewareArgs & SlackCommandMiddlewareArgs) => {
 	try {
-		await ack();
-		await respond(`
+		await command.ack();
+		await command.respond(`
 		
 		Not implemented!
 	
 		`.trim())
 	} catch (error) {
-		logger.error(error);
+		command.logger.error(error);
 	}
 };
 

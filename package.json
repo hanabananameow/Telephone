@@ -19,8 +19,7 @@
     "dev": "bun --hot run ./src/index.ts",
     "build": "bun build ./src/index.ts --outdir ./build",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "migrate": "bunx drizzle-kit generate; bunx drizzle-kit migrate"
+    "lint:fix": "eslint . --fix"
   },
   "private": false,
   "devDependencies": {
